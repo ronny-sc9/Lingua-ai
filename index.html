@@ -8,119 +8,83 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="theme-color" content="#101f3a">
+<meta name="theme-color" content="#101c3a">
 
-<title>Lingua AI</title>
+<title>Lingua AI — Apprendre l'italien</title>
 
 <style>
 
-* { box-sizing: border-box; }
+:root{--navy:#101c3a;--blue:#1d315c;--turq:#35d6c3;--pale:#eafffb;--bg:#f3f6fb;--ink:#18233c;--muted:#71809b}
 
-body {
+*{box-sizing:border-box}
 
-  margin: 0;
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
 
-  font-family: Arial, sans-serif;
+header{background:linear-gradient(135deg,var(--navy),#203d68);color:white;padding:25px 20px 30px;border-radius:0 0 28px 28px}
 
-  background: #f3f6fa;
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:bold}
 
-  color: #17243a;
+.logo{font-size:21px}.logo span{color:var(--turq)}
 
-}
+main{max-width:720px;margin:auto;padding:18px}
 
-header {
+h1{font-size:25px;margin:28px 0 7px}
 
-  background: #101f3a;
+.sub{color:#d5e1f5;font-size:14px}
 
-  color: white;
+h2{font-size:19px;margin:0 0 12px}
 
-  padding: 28px 22px;
+h3{font-size:16px;margin:0 0 8px}
 
-  border-radius: 0 0 25px 25px;
+.card{background:white;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 5px 18px #13254b0c}
 
-}
+.hero{background:var(--pale);border:1px solid #c9f5ed}
 
-.logo { color: #36d5c2; font-size: 25px; font-weight: bold; }
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
 
-header h1 { margin-bottom: 8px; }
+button{border:0;border-radius:12px;padding:13px 16px;background:var(--navy);color:white;font-weight:bold;font-size:14px;cursor:pointer}
 
-header p { color: #c4d2e4; }
+button:active{transform:scale(.98)}
 
-main { padding: 20px; max-width: 600px; margin: auto; }
+button.secondary{background:#eaf0f8;color:var(--navy)}
 
-.card {
+button.answer{display:block;width:100%;text-align:left;margin:9px 0;background:#f0f4fa;color:var(--ink)}
 
-  background: white;
+button.answer:hover{background:#e2faf6}
 
-  padding: 19px;
+button:disabled{opacity:.6}
 
-  border-radius: 17px;
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
 
-  margin-bottom: 17px;
+.progress{height:9px;background:#e7edf5;border-radius:10px;overflow:hidden;margin:12px 0}
 
-  box-shadow: 0 3px 14px #17243a0d;
+.bar{height:100%;width:0;background:var(--turq);transition:width .3s}
 
-}
+.pill{display:inline-block;background:#e6faf6;color:#087d70;border-radius:30px;padding:6px 10px;font-size:12px;font-weight:bold}
 
-.progress {
+.word{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #edf0f5}
 
-  height: 9px;
+.word:last-child{border:0}
 
-  background: #e6edf3;
+.word strong{color:#17345b}
 
-  border-radius: 10px;
+.panel{display:none}.panel.active{display:block}
 
-  overflow: hidden;
+.feedback{padding:12px;border-radius:12px;background:#eef8f6;margin-top:12px;font-size:14px;line-height:1.5}
 
-}
+input{width:100%;padding:14px;border:1px solid #dce3ed;border-radius:12px;font-size:15px;margin:10px 0}
 
-.progress div { width: 10%; height: 100%; background: #28c7b5; }
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 
-button {
+.small{font-size:12px;color:var(--muted)}
 
-  border: 0;
+.lesson{display:flex;justify-content:space-between;align-items:center;gap:10px}
 
-  border-radius: 11px;
+.lesson button{white-space:nowrap}
 
-  padding: 13px 17px;
+.chat{background:#f1f5fa;padding:12px;border-radius:13px;margin:10px 0;line-height:1.5}
 
-  background: #122747;
-
-  color: white;
-
-  font-size: 15px;
-
-  cursor: pointer;
-
-  margin-top: 8px;
-
-}
-
-button.secondary { background: #e1f7f3; color: #087e72; }
-
-h2 { font-size: 19px; }
-
-.small { color: #718096; font-size: 13px; }
-
-#lesson, #conversation { display: none; }
-
-.option {
-
-  display: block;
-
-  width: 100%;
-
-  text-align: left;
-
-  background: #edf2f7;
-
-  color: #17243a;
-
-}
-
-#feedback { font-weight: bold; margin-top: 12px; }
-
-footer { text-align: center; color: #8793a4; padding: 20px; }
+.chat.me{background:#e5faf6}
 
 </style>
 
@@ -130,161 +94,303 @@ footer { text-align: center; color: #8793a4; padding: 20px; }
 
 <header>
 
-  <div class="logo">Lingua AI ✦</div>
+  <div class="top"><div class="logo">Lingua <span>AI ✦</span></div><div>🇮🇹 A1</div></div>
 
-  <h1>Bonjour ! 👋</h1>
+  <h1>Apprends l’italien !</h1>
 
-  <p>Apprends une langue. Ouvre de nouvelles possibilités.</p>
+  <div class="sub">Un petit pas chaque jour, de grands progrès demain.</div>
 
 </header>
 
 <main>
 
-  <section id="home">
+<section id="home" class="panel active">
 
-    <div class="card">
+  <div class="card hero">
 
-      <p class="small">TON PARCOURS</p>
+    <span class="pill">TON PARCOURS</span>
 
-      <h2>🇮🇹 Italien — Niveau A1</h2>
+    <h2 style="margin-top:12px">Italien — Niveau débutant</h2>
 
-      <p>Commençons à apprendre l'italien ensemble.</p>
+    <p class="muted">Apprends les mots essentiels, construis tes phrases et entraîne-toi à converser.</p>
 
-      <div class="progress"><div></div></div>
+    <div class="row"><strong id="progressText">0 / 5 leçons terminées</strong></div>
 
-      <p class="small">Progression : débutant</p>
+    <div class="progress"><div class="bar" id="progressBar"></div></div>
 
-      <button onclick="show('lesson')">Continuer ma leçon →</button>
+    <button onclick="openLesson(0)">Continuer mon apprentissage →</button>
 
-    </div>
+  </div>
 
-    <div class="card">
+  <div class="card">
 
-      <h2>🎓 Professeur IA</h2>
+    <h2>📚 Mes leçons</h2>
 
-      <p>Découvre le vocabulaire, la grammaire et les exercices.</p>
+    <div id="lessonList"></div>
 
-      <button onclick="show('lesson')">Commencer un cours</button>
+  </div>
 
-    </div>
+  <div class="card">
 
-    <div class="card">
+    <h2>🎓 Professeur interactif</h2>
 
-      <h2>🎙️ Conversation IA</h2>
+    <p class="muted">Pose une question sur les leçons et découvre une explication.</p>
 
-      <p>Entraîne-toi à parler dans des situations de la vie quotidienne.</p>
+    <button onclick="showPanel('teacher')">Entrer dans le cours</button>
 
-      <button class="secondary" onclick="show('conversation')">Pratiquer</button>
+  </div>
 
-    </div>
+  <div class="card">
 
-  </section>
+    <h2>🎙️ Conversation guidée</h2>
 
-  <section id="lesson">
+    <p class="muted">Entraîne-toi à répondre dans des situations de la vie quotidienne.</p>
 
-    <div class="card">
+    <button onclick="showPanel('conversation')">Pratiquer maintenant</button>
 
-      <p class="small">LEÇON 1 — SALUTATIONS</p>
+  </div>
 
-      <h2>Apprendre à dire bonjour</h2>
+</section>
 
-      <p><b>Ciao</b> = Salut</p>
+<section id="lesson" class="panel">
 
-      <p><b>Buongiorno</b> = Bonjour</p>
+  <div class="row"><button class="secondary" onclick="showPanel('home')">← Accueil</button><span class="pill" id="lessonNumber"></span></div>
 
-      <p><b>Buonasera</b> = Bonsoir</p>
+  <div class="card">
 
-      <p><b>Come stai?</b> = Comment vas-tu ?</p>
+    <h2 id="lessonTitle"></h2>
 
-      <p><b>Sto bene, grazie.</b> = Je vais bien, merci.</p>
+    <p class="muted" id="lessonIntro"></p>
 
-    </div>
+    <h3>📖 Vocabulaire</h3>
 
-    <div class="card">
+    <div id="vocabulary"></div>
 
-      <h2>📝 Petit exercice</h2>
+  </div>
 
-      <p>Comment dit-on « Bonjour » en italien ?</p>
+  <div class="card">
 
-      <button class="option" onclick="answer(false)">A. Arrivederci</button>
+    <h2>📝 Exercice</h2>
 
-      <button class="option" onclick="answer(true)">B. Buongiorno</button>
+    <p id="question"></p>
 
-      <button class="option" onclick="answer(false)">C. Grazie</button>
+    <div id="answers"></div>
 
-      <p id="feedback"></p>
+    <div id="quizFeedback" class="feedback" style="display:none"></div>
 
-    </div>
+    <div class="row" style="margin-top:14px">
 
-    <button onclick="show('home')">← Retour à l'accueil</button>
+      <button id="nextButton" onclick="nextLesson()" style="display:none">Leçon suivante →</button>
 
-  </section>
-
-  <section id="conversation">
-
-    <div class="card">
-
-      <h2>🎙️ Conversation IA</h2>
-
-      <p>Situation : tu rencontres une personne en Italie.</p>
-
-      <p><b>Professeur :</b> Ciao! Come ti chiami?</p>
-
-      <p class="small">Traduction : Salut ! Comment t'appelles-tu ?</p>
-
-      <input id="reply" placeholder="Écris ta réponse en italien..."
-
-       style="width:100%;padding:13px;border:1px solid #ccd5df;border-radius:10px;">
-
-      <button onclick="reply()">Envoyer ma réponse</button>
-
-      <p id="response"></p>
-
-      <p class="small">Mode démonstration : le véritable professeur IA sera connecté ultérieurement.</p>
+      <button class="secondary" onclick="showPanel('home')">Terminer</button>
 
     </div>
 
-    <button onclick="show('home')">← Retour à l'accueil</button>
+  </div>
 
-  </section>
+</section>
+
+<section id="teacher" class="panel">
+
+  <button class="secondary" onclick="showPanel('home')">← Accueil</button>
+
+  <div class="card">
+
+    <span class="pill">PROFESSEUR INTERACTIF</span>
+
+    <h2 style="margin-top:12px">Bonjour ! Je suis ton professeur.</h2>
+
+    <p class="muted">Choisis un thème pour recevoir une explication simple.</p>
+
+    <div id="teacherChoices"></div>
+
+    <div id="teacherAnswer" class="feedback">Choisis un thème ci-dessus pour commencer.</div>
+
+  </div>
+
+</section>
+
+<section id="conversation" class="panel">
+
+  <button class="secondary" onclick="showPanel('home')">← Accueil</button>
+
+  <div class="card">
+
+    <span class="pill">CONVERSATION GUIDÉE</span>
+
+    <h2 style="margin-top:12px">Rencontre en Italie 🇮🇹</h2>
+
+    <p class="muted">Réponds en italien. Tu recevras une petite aide pour progresser.</p>
+
+    <div id="chatMessages"></div>
+
+    <input id="chatInput" placeholder="Écris ta réponse en italien..." autocomplete="off">
+
+    <button onclick="sendChat()">Envoyer ma réponse</button>
+
+    <div class="small" style="margin-top:12px">Exercice guidé : les réponses sont corrigées avec des exemples prédéfinis. Ce n’est pas encore une IA connectée.</div>
+
+  </div>
+
+</section>
 
 </main>
 
-<footer>Lingua AI © 2026 — Apprendre sans frontières.</footer>
+<footer>Lingua AI © 2026 — Apprendre sans frontières ✦</footer>
 
 <script>
 
-function show(page) {
+const lessons=[
 
-  document.getElementById('home').style.display = 'none';
+{title:"Les salutations",intro:"Apprends à saluer une personne et à demander comment elle va.",words:[["Ciao","Salut"],["Buongiorno","Bonjour"],["Buonasera","Bonsoir"],["Come stai?","Comment vas-tu ?"],["Sto bene, grazie.","Je vais bien, merci."]],q:"Comment dit-on « Bonjour » en italien ?",a:["Arrivederci","Buongiorno","Grazie"],correct:1,explain:"Buongiorno signifie Bonjour. On l'utilise généralement pendant la journée."},
 
-  document.getElementById('lesson').style.display = 'none';
+{title:"Se présenter",intro:"Apprends à dire ton nom, ton origine et la langue que tu parles.",words:[["Mi chiamo…","Je m’appelle…"],["Sono…","Je suis…"],["Sono del Congo.","Je viens du Congo."],["Abito a…","J’habite à…"],["Parlo francese.","Je parle français."]],q:"Comment dit-on « Je m’appelle » ?",a:["Mi chiamo","Come stai","Grazie"],correct:0,explain:"Mi chiamo sert à donner ton prénom : Mi chiamo Luca."},
 
-  document.getElementById('conversation').style.display = 'none';
+{title:"Les nombres",intro:"Découvre les nombres de zéro à cinq.",words:[["Zero","Zéro"],["Uno","Un"],["Due","Deux"],["Tre","Trois"],["Quattro","Quatre"],["Cinque","Cinq"]],q:"Comment dit-on « trois » en italien ?",a:["Due","Tre","Cinque"],correct:1,explain:"Tre signifie trois. Due signifie deux et Cinque signifie cinq."},
 
-  document.getElementById(page).style.display = 'block';
+{title:"Au restaurant",intro:"Voici des expressions utiles pour commander quelque chose.",words:[["Vorrei un caffè.","Je voudrais un café."],["Dell’acqua","De l’eau"],["Un panino","Un sandwich"],["Il conto, per favore.","L’addition, s’il vous plaît."],["Grazie","Merci"]],q:"Que signifie « Il conto, per favore » ?",a:["Un café, s’il vous plaît","L’addition, s’il vous plaît","Où est la gare ?"],correct:1,explain:"Il conto, per favore signifie L’addition, s’il vous plaît."},
+
+{title:"Se déplacer",intro:"Apprends quelques phrases pour demander ton chemin.",words:[["Dov’è la stazione?","Où est la gare ?"],["A destra","À droite"],["A sinistra","À gauche"],["Vicino","Près"],["Lontano","Loin"]],q:"Comment dit-on « À gauche » ?",a:["A destra","Vicino","A sinistra"],correct:2,explain:"A sinistra signifie à gauche. A destra signifie à droite."}
+
+];
+
+let current=0;
+
+let completed=JSON.parse(localStorage.getItem("linguaCompleted")||"[]");
+
+function save(){localStorage.setItem("linguaCompleted",JSON.stringify(completed));updateProgress()}
+
+function updateProgress(){
+
+ document.getElementById("progressText").textContent=completed.length+" / "+lessons.length+" leçons terminées";
+
+ document.getElementById("progressBar").style.width=(completed.length/lessons.length*100)+"%";
+
+ document.getElementById("lessonList").innerHTML=lessons.map((l,i)=>`<div class="lesson" style="padding:12px 0;border-bottom:1px solid #edf0f5"><div><strong>${i+1}. ${l.title}</strong><div class="small">${completed.includes(i)?"✓ Terminée":"À découvrir"}</div></div><button class="${completed.includes(i)?"secondary":""}" onclick="openLesson(${i})">${completed.includes(i)?"Revoir":"Ouvrir"}</button></div>`).join("");
+
+}
+
+function showPanel(id){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0)}
+
+function openLesson(i){
+
+ current=i;const l=lessons[i];showPanel("lesson");
+
+ document.getElementById("lessonNumber").textContent="LEÇON "+(i+1)+" / "+lessons.length;
+
+ document.getElementById("lessonTitle").textContent=l.title;
+
+ document.getElementById("lessonIntro").textContent=l.intro;
+
+ document.getElementById("vocabulary").innerHTML=l.words.map(w=>`<div class="word"><strong>${w[0]}</strong><span>${w[1]}</span></div>`).join("");
+
+ document.getElementById("question").textContent=l.q;
+
+ document.getElementById("answers").innerHTML=l.a.map((a,j)=>`<button class="answer" onclick="checkAnswer(${j})">${String.fromCharCode(65+j)}. ${a}</button>`).join("");
+
+ document.getElementById("quizFeedback").style.display="none";
+
+ document.getElementById("nextButton").style.display="none";
 
 }
 
-function answer(correct) {
+function checkAnswer(n){
 
-  document.getElementById('feedback').textContent =
+ const l=lessons[current],f=document.getElementById("quizFeedback");
 
-    correct ? 'Bravo ! Bonne réponse 🎉' : 'Pas tout à fait. Réessaie !';
+ f.style.display="block";
+
+ if(n===l.correct){
+
+  f.innerHTML="✅ <strong>Bravo, bonne réponse !</strong><br>"+l.explain;
+
+  if(!completed.includes(current)){completed.push(current);save()}
+
+  document.getElementById("nextButton").style.display="inline-block";
+
+ }else{
+
+  f.innerHTML="💡 Pas tout à fait. Essaie encore !<br>Indice : relis le vocabulaire de cette leçon.";
+
+ }
 
 }
 
-function reply() {
+function nextLesson(){if(current<lessons.length-1)openLesson(current+1);else showPanel("home")}
 
-  const value = document.getElementById('reply').value.trim();
+const explanations=[
 
-  document.getElementById('response').textContent = value
+["Salutations","Ciao signifie Salut. Buongiorno signifie Bonjour. Buonasera signifie Bonsoir. Pour demander comment va quelqu’un, dis : Come stai ?"],
 
-    ? 'Merci pour ta réponse ! La bonne présentation est : Mi chiamo...'
+["Être — essere","Le verbe essere signifie être. Quelques formes : io sono = je suis ; tu sei = tu es ; lui/lei è = il/elle est."],
 
-    : 'Écris d’abord une réponse.';
+["Avoir — avere","Le verbe avere signifie avoir. Io ho = j’ai ; tu hai = tu as ; lui/lei ha = il/elle a."],
+
+["Prononciation","En italien, les voyelles se prononcent clairement. Parle lentement, écoute les syllabes et répète plusieurs fois."],
+
+["Construire une phrase","Une phrase simple peut suivre cet ordre : sujet + verbe + complément. Exemple : Io parlo italiano = Je parle italien."]
+
+];
+
+document.getElementById("teacherChoices").innerHTML=explanations.map((e,i)=>`<button class="answer" onclick="teach(${i})">${e[0]}</button>`).join("");
+
+function teach(i){document.getElementById("teacherAnswer").innerHTML="<strong>"+explanations[i][0]+"</strong><br>"+explanations[i][1]}
+
+let chatStep=0;
+
+const chatTurns=[
+
+{q:"Ciao! Come ti chiami?",hint:"Aide : commence par « Mi chiamo… »",test:v=>v.toLowerCase().includes("mi chiamo"),good:"Molto bene ! « Mi chiamo… » signifie « Je m’appelle… »."},
+
+{q:"Piacere! Di dove sei?",hint:"Aide : « Sono del Congo » = Je viens du Congo.",test:v=>v.toLowerCase().includes("sono"),good:"Benissimo ! « Sono del Congo » est une bonne réponse."},
+
+{q:"Che lingue parli?",hint:"Aide : « Parlo francese » = Je parle français.",test:v=>v.toLowerCase().includes("parlo"),good:"Ottimo ! « Parlo francese » signifie « Je parle français »."},
+
+{q:"Grazie! Come stai oggi?",hint:"Aide : « Sto bene, grazie » = Je vais bien, merci.",test:v=>v.toLowerCase().includes("sto"),good:"Perfetto ! Tu viens de terminer ce petit dialogue. Continua così !"}
+
+];
+
+function renderChat(){
+
+ document.getElementById("chatMessages").innerHTML=chatTurns.slice(0,chatStep+1).map((t,i)=>`<div class="chat"><strong>Professeur :</strong> ${t.q}</div>`).join("")+(chatStep>0?`<div class="chat"><strong>Aide :</strong> ${chatTurns[chatStep-1].good}</div>`:"");
 
 }
+
+function sendChat(){
+
+ const input=document.getElementById("chatInput"),v=input.value.trim();if(!v)return;
+
+ const box=document.getElementById("chatMessages");
+
+ box.innerHTML+=`<div class="chat me"><strong>Toi :</strong> ${escapeText(v)}</div>`;
+
+ const t=chatTurns[chatStep];
+
+ if(t.test(v)){
+
+  box.innerHTML+=`<div class="feedback">✅ ${t.good}</div>`;
+
+  chatStep++;
+
+  if(chatStep<chatTurns.length){box.innerHTML+=`<div class="chat"><strong>Professeur :</strong> ${chatTurns[chatStep].q}<br><span class="small">${chatTurns[chatStep].hint}</span></div>`}
+
+  else{box.innerHTML+=`<div class="feedback">🎉 Dialogue terminé ! Tu as bien travaillé.</div>`;chatStep=0}
+
+ }else{
+
+  box.innerHTML+=`<div class="feedback">💡 Essaie encore. ${t.hint}</div>`;
+
+ }
+
+ input.value="";box.scrollIntoView({behavior:"smooth",block:"end"});
+
+}
+
+function escapeText(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+updateProgress();
+
+renderChat();
 
 </script>
 
