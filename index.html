@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#101f3a">
+
+<title>Lingua AI</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  font-family: Arial, sans-serif;
+
+  background: #f3f6fa;
+
+  color: #17243a;
+
+}
+
+header {
+
+  background: #101f3a;
+
+  color: white;
+
+  padding: 28px 22px;
+
+  border-radius: 0 0 25px 25px;
+
+}
+
+.logo { color: #36d5c2; font-size: 25px; font-weight: bold; }
+
+header h1 { margin-bottom: 8px; }
+
+header p { color: #c4d2e4; }
+
+main { padding: 20px; max-width: 600px; margin: auto; }
+
+.card {
+
+  background: white;
+
+  padding: 19px;
+
+  border-radius: 17px;
+
+  margin-bottom: 17px;
+
+  box-shadow: 0 3px 14px #17243a0d;
+
+}
+
+.progress {
+
+  height: 9px;
+
+  background: #e6edf3;
+
+  border-radius: 10px;
+
+  overflow: hidden;
+
+}
+
+.progress div { width: 10%; height: 100%; background: #28c7b5; }
+
+button {
+
+  border: 0;
+
+  border-radius: 11px;
+
+  padding: 13px 17px;
+
+  background: #122747;
+
+  color: white;
+
+  font-size: 15px;
+
+  cursor: pointer;
+
+  margin-top: 8px;
+
+}
+
+button.secondary { background: #e1f7f3; color: #087e72; }
+
+h2 { font-size: 19px; }
+
+.small { color: #718096; font-size: 13px; }
+
+#lesson, #conversation { display: none; }
+
+.option {
+
+  display: block;
+
+  width: 100%;
+
+  text-align: left;
+
+  background: #edf2f7;
+
+  color: #17243a;
+
+}
+
+#feedback { font-weight: bold; margin-top: 12px; }
+
+footer { text-align: center; color: #8793a4; padding: 20px; }
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">Lingua AI ✦</div>
+
+  <h1>Bonjour ! 👋</h1>
+
+  <p>Apprends une langue. Ouvre de nouvelles possibilités.</p>
+
+</header>
+
+<main>
+
+  <section id="home">
+
+    <div class="card">
+
+      <p class="small">TON PARCOURS</p>
+
+      <h2>🇮🇹 Italien — Niveau A1</h2>
+
+      <p>Commençons à apprendre l'italien ensemble.</p>
+
+      <div class="progress"><div></div></div>
+
+      <p class="small">Progression : débutant</p>
+
+      <button onclick="show('lesson')">Continuer ma leçon →</button>
+
+    </div>
+
+    <div class="card">
+
+      <h2>🎓 Professeur IA</h2>
+
+      <p>Découvre le vocabulaire, la grammaire et les exercices.</p>
+
+      <button onclick="show('lesson')">Commencer un cours</button>
+
+    </div>
+
+    <div class="card">
+
+      <h2>🎙️ Conversation IA</h2>
+
+      <p>Entraîne-toi à parler dans des situations de la vie quotidienne.</p>
+
+      <button class="secondary" onclick="show('conversation')">Pratiquer</button>
+
+    </div>
+
+  </section>
+
+  <section id="lesson">
+
+    <div class="card">
+
+      <p class="small">LEÇON 1 — SALUTATIONS</p>
+
+      <h2>Apprendre à dire bonjour</h2>
+
+      <p><b>Ciao</b> = Salut</p>
+
+      <p><b>Buongiorno</b> = Bonjour</p>
+
+      <p><b>Buonasera</b> = Bonsoir</p>
+
+      <p><b>Come stai?</b> = Comment vas-tu ?</p>
+
+      <p><b>Sto bene, grazie.</b> = Je vais bien, merci.</p>
+
+    </div>
+
+    <div class="card">
+
+      <h2>📝 Petit exercice</h2>
+
+      <p>Comment dit-on « Bonjour » en italien ?</p>
+
+      <button class="option" onclick="answer(false)">A. Arrivederci</button>
+
+      <button class="option" onclick="answer(true)">B. Buongiorno</button>
+
+      <button class="option" onclick="answer(false)">C. Grazie</button>
+
+      <p id="feedback"></p>
+
+    </div>
+
+    <button onclick="show('home')">← Retour à l'accueil</button>
+
+  </section>
+
+  <section id="conversation">
+
+    <div class="card">
+
+      <h2>🎙️ Conversation IA</h2>
+
+      <p>Situation : tu rencontres une personne en Italie.</p>
+
+      <p><b>Professeur :</b> Ciao! Come ti chiami?</p>
+
+      <p class="small">Traduction : Salut ! Comment t'appelles-tu ?</p>
+
+      <input id="reply" placeholder="Écris ta réponse en italien..."
+
+       style="width:100%;padding:13px;border:1px solid #ccd5df;border-radius:10px;">
+
+      <button onclick="reply()">Envoyer ma réponse</button>
+
+      <p id="response"></p>
+
+      <p class="small">Mode démonstration : le véritable professeur IA sera connecté ultérieurement.</p>
+
+    </div>
+
+    <button onclick="show('home')">← Retour à l'accueil</button>
+
+  </section>
+
+</main>
+
+<footer>Lingua AI © 2026 — Apprendre sans frontières.</footer>
+
+<script>
+
+function show(page) {
+
+  document.getElementById('home').style.display = 'none';
+
+  document.getElementById('lesson').style.display = 'none';
+
+  document.getElementById('conversation').style.display = 'none';
+
+  document.getElementById(page).style.display = 'block';
+
+}
+
+function answer(correct) {
+
+  document.getElementById('feedback').textContent =
+
+    correct ? 'Bravo ! Bonne réponse 🎉' : 'Pas tout à fait. Réessaie !';
+
+}
+
+function reply() {
+
+  const value = document.getElementById('reply').value.trim();
+
+  document.getElementById('response').textContent = value
+
+    ? 'Merci pour ta réponse ! La bonne présentation est : Mi chiamo...'
+
+    : 'Écris d’abord une réponse.';
+
+}
+
+</script>
+
+</body>
+
+</html>
