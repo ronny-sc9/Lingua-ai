@@ -259,7 +259,43 @@ let current=0;
 let completed=JSON.parse(localStorage.getItem("linguaCompleted")||"[]");
 
 function save(){localStorage.setItem("linguaCompleted",JSON.stringify(completed));updateProgress()}
+function speakItalian(text) {
 
+  if (!("speechSynthesis" in window)) {
+
+    alert("La lecture audio n'est pas disponible.");
+
+    return;
+
+  }
+
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+
+  utterance.lang = "it-IT";
+
+  utterance.rate = 0.85;
+
+  utterance.pitch = 1;
+
+  const voices = window.speechSynthesis.getVoices();
+
+  const italianVoice = voices.find(v =>
+
+    v.lang.toLowerCase().startsWith("it")
+
+  );
+
+  if (italianVoice) {
+
+    utterance.voice = italianVoice;
+
+  }
+
+  window.speechSynthesis.speak(utterance);
+
+}
 function updateProgress(){
 
  document.getElementById("progressText").textContent=completed.length+" / "+lessons.length+" leçons terminées";
@@ -282,8 +318,27 @@ function openLesson(i){
 
  document.getElementById("lessonIntro").textContent=l.intro;
 
- document.getElementById("vocabulary").innerHTML=l.words.map(w=>`<div class="word"><strong>${w[0]}</strong><span>${w[1]}</span></div>`).join("");
+document.getElementById("vocabulary").innerHTML = l.words.map(w => `
 
+  <div class="word">
+
+    <div>
+
+      <strong>${w[0]}</strong>
+
+      <div class="small">${w[1]}</div>
+
+    </div>
+
+    <button class="listen" onclick='speakItalian(${JSON.stringify(w[0])})'>
+
+      🔊 Écouter
+
+    </button>
+
+  </div>
+
+`).join("");
  document.getElementById("question").textContent=l.q;
 
  document.getElementById("answers").innerHTML=l.a.map((a,j)=>`<button class="answer" onclick="checkAnswer(${j})">${String.fromCharCode(65+j)}. ${a}</button>`).join("");
